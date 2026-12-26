@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="starry-build" content="1001-16780e" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>星野 · 今夜只听星光</title>
+<title>星光已抵达</title>
 <meta name="theme-color" content="#02030a" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2302030a'/%3E%3Cpath d='M16 4C17 12 20 15 28 16C20 17 17 20 16 28C15 20 12 17 4 16C12 15 15 12 16 4Z' fill='%23a8c8ff'/%3E%3C/svg%3E" />
 <meta name="description" content="一片会呼吸的星空。4-7-8 呼吸引导 + 六种实时合成的环境音，129KB 单文件，零依赖，不联网也能打开。" />
@@ -188,11 +188,11 @@ body {
   align-self: flex-start;
   max-width: var(--compose);
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.30em;
-  text-indent: 0.30em;          /* 抵消末字后多出的字距，视觉上真正居中 */
-  color: var(--ink-faint);
+  letter-spacing: 0.14em;
+  text-indent: 0.14em;          /* 抵消末字后多出的字距，视觉上真正居中 */
+  color: var(--ink);
 }
 
 .brand .dot {
@@ -911,7 +911,7 @@ body.is-calm .glow { opacity: 0.35 !important; }
 
     <header class="brand reveal" style="--d:120ms">
       <span class="dot" aria-hidden="true"></span>
-      <span>星野 · STARFIELD</span>
+      <span id="arrived">星光已抵达</span>
     </header>
 
     <section class="hero">
@@ -3524,6 +3524,10 @@ body.is-calm .glow { opacity: 0.35 !important; }
     cancelAnimationFrame(scaleRaf);
     scaleRaf = requestAnimationFrame(applyComposeScale);
   });
+
+  /* 顶部提示带上当前访问的域名，方便区分测的是哪一个（直接打开本地文件时没有域名） */
+  const arrived = document.getElementById('arrived');
+  if (arrived && location.hostname) arrived.textContent = '星光已抵达 · ' + location.hostname;
 
   /* ---------- 启动 ---------- */
   resize();
