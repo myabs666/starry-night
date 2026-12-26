@@ -2,13 +2,13 @@
 
 一片会呼吸的星空。纯静态单页，无框架、无构建、无外部依赖。
 
-## 在线访问
+## 部署（Cloudflare Pages）
 
-推送后开通 GitHub Pages，地址是：
+- 构建命令：留空
+- 输出目录：`public`
+- 在项目的「自定义域」里绑定根域名和 `www`
 
-```
-https://<你的用户名>.github.io/<仓库名>/
-```
+没有 `404.html`，所以任意路径都会显示首页。
 
 ## 这是什么
 
@@ -22,17 +22,17 @@ https://<你的用户名>.github.io/<仓库名>/
 
 ## 技术说明
 
-- 单个 `index.html`，CSS 与 JS 全部内联，**断网可用**
+- 单个 `public/index.html`，CSS 与 JS 全部内联，**断网可用**
 - 星空 / 银河用 Canvas 2D 逐帧绘制，无第三方库
 - 全站只用系统字体（苹方 / 苹方回退），不加载外部字体
 - 尊重系统的「减弱动效」设置
 
 ## 本地查看
 
-直接双击 `index.html` 即可，或起一个静态服务：
+直接双击 `public/index.html` 即可，或起一个静态服务：
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8000 -d public
 ```
 
 然后访问 http://127.0.0.1:8000/
